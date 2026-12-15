@@ -1,0 +1,5 @@
+# pnpm 설정 (pnpm 10+ 는 package.json 의 "pnpm" 필드를 읽지 않는다)
+
+# 설치 스크립트 실행을 허용할 패키지 — esbuild 는 플랫폼별 바이너리 설치에 필요
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<smses count="3">
+  <sms protocol="0" address="01000000000" date="1620022320000" type="1" body="우리 딸 밥은 먹었니" contact_name="엄마" />
+  <sms protocol="0" address="01000000000" date="1620022500000" type="2" body="응 먹었어 ㅎㅎ" contact_name="엄마" />
+  <mms date="1620022560000" msg_box="1" address="01000000000" contact_name="엄마">
+    <parts><part ct="text/plain" text="잘했네 조심히 다녀와~" /></parts>
+  </mms>
+</smses>

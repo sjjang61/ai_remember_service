@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-remember}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+    ports: ["${DB_PORT:-3306}:3306"]
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD:-password}"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    # REDIS_PASSWORD 가 있으면 비밀번호를 요구한다
+    command: redis-server ${REDIS_PASSWORD:+--requirepass ${REDIS_PASSWORD}}
+    ports: ["${REDIS_PORT:-6379}:6379"]
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["${QDRANT_PORT:-6333}:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+    restart: unless-stopped
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    ports: ["${MINIO_PORT:-9000}:9000", "${MINIO_CONSOLE_PORT:-9001}:9001"]
+    volumes: [minio_data:/data]
+volumes:
+  mysql_data:
+  qdrant_data:
+  minio_data:

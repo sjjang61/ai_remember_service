@@ -1,0 +1,41 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@fontsource/nanum-pen-script/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 글자 크기 조절 (고령 사용자 고려) — html font-size를 UI 스토어 값으로 설정 */
+  font-size: calc(var(--font-scale, 100) * 1%);
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-warm-800 antialiased;
+    line-height: 1.65;
+    /* 은은한 빛 번짐 — 과한 장식 없이 따뜻한 분위기만 */
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(233, 200, 193, 0.35), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 110%, rgba(197, 208, 190, 0.3), transparent 60%);
+    background-attachment: fixed;
+  }
+  a {
+    @apply text-rose-700 underline-offset-2 hover:underline;
+  }
+  :focus-visible {
+    outline: 2px solid #874e49;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 반투명 크림 카드 */
+  .surface {
+    @apply rounded-3xl border border-white/70 bg-cream-50/90 shadow-soft;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
